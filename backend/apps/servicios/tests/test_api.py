@@ -68,7 +68,7 @@ def test_anonimo_no_puede_crear_un_servicio(api_client, db):
 def test_personal_puede_crear_un_servicio(cliente_personal):
     respuesta = cliente_personal.post(URL_LISTA, DATOS_NUEVO_SERVICIO, format="json")
     assert respuesta.status_code == 201
-    assert Servicio.objects.filter(nombre="Mascarilla negra")
+    assert Servicio.objects.filter(nombre="Mascarilla negra").exists()
 
 
 def test_crear_con_duracion_cero_devuelve_400(cliente_personal):
