@@ -51,3 +51,28 @@ class ConfiguracionNegocio(models.Model):
             pk=1, defaults={"nombre": "Mi barbería"}
         )
         return configuracion
+
+
+class CierreLocal(models.Model):
+    """Días en los que el local está cerrado (festivos, vacaciones...)."""
+
+    fecha_inicio = models.DateField("desde")
+    fecha_fin = models.DateField("hasta")
+    motivo = models.CharField("motivo", max_length=100)
+
+    class Meta:
+        verbose_name = "cierre del local"
+        verbose_name_plural = "cierres del local"
+        ordering = ("fecha_inicio",)
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(fecha_fin__gte=models.F("fecha_inicio")),
+                name="cierre_fin_no_anterior_al_inicio",
+                violation_error_message="La fecha de fin no puede ser anterior a la de inicio.",
+            ),
+        ]
+
+    def __str__(self):  # [4]
+        return (
+            f"{self.motivo} ({self.fecha_inicio:%d/%m/%Y} - {self.fecha_fin:%d/%m/%Y})"
+        )
