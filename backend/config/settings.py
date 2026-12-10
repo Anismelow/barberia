@@ -107,7 +107,7 @@ MAILERS = {
 REST_FRAMEWORK = {"DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema"}
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "Barberia API",
+    "TITLE": "Barbería API",
     "DESCRIPTION": "Gestión de la barbería: agenda, clientes, cobros e inventario.",
     "VERSION": "0.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
