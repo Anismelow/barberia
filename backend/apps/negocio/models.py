@@ -76,3 +76,8 @@ class CierreLocal(models.Model):
         return (
             f"{self.motivo} ({self.fecha_inicio:%d/%m/%Y} - {self.fecha_fin:%d/%m/%Y})"
         )
+
+    @classmethod
+    def esta_cerrado(cls, dia):
+        """Indica si el local está cerrado ese día."""
+        return cls.objects.filter(fecha_inicio__lte=dia, fecha_fin__gte=dia).exists()
